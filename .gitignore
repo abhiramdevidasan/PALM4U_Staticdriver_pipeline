@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.idea/
+.vscode/
+
+# Data and outputs: never commit these
+*.nc
+*.gml
+*.npz
+*.asc
+*.zip
+*.tif
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.ifc
+*.json
+*.csv
+*.png
+build_log.json
+pipeline_used.toml
+Incoming/
+Working Folder/
+data/
+build_logs/
+*.tfw
+*.aux.xml
+*.xyz
+*.las
+*.laz
+*.qgz
+*.pdf
+*.docx

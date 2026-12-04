@@ -1,0 +1,80 @@
+# Frozen copy of the v2.1 settings for the tests. Do not edit it when you adapt
+# pipeline.toml: tests that need fixed values read this file, not pipeline.toml.
+# Single settings file for the static-driver pipeline.
+# Paths are relative to [paths].root; root itself is relative to this file's folder.
+[paths]
+root = "../.."          # tests/ -> the folder above the repository, as root = ".." in pipeline.toml
+lgl_lod2 = "Incoming/LGL/lgl_lod2_bau4_surroundings.gml"
+uni_lod1 = "Incoming/HFT Bau 4 City GML/bau_04_LoD1.city.gml"
+uni_lod2 = "Incoming/HFT Bau 4 City GML/bau_04_LoD2.city.gml"
+merged_dir = "Working Folder/Merged CityGML"
+dgm_dir = "Incoming/DGM1"
+osm_json = "Incoming/OSM/osm_bau4_area.json"
+envimet_dir = "Incoming/ENVI-met"
+dom_dir = "Incoming/Opedata/Vegetation/dom1_32_511_5402_2_bw"
+out_dir = "Working Folder/Static drivers v2.1"
+
+[area]            # EPSG:25832 data box for all downloads and the land-cover raster
+centre_x = 512610.0
+centre_y = 5403020.0
+half_width = 400.0
+
+# Domain lower-left corner (cell edge) in EPSG:25832, whole metres, child on the 4 m parent grid
+[domains.parent]
+dx = 4
+dz = 4
+nx = 192
+ny = 192
+x0 = 512224
+y0 = 5402636
+
+[domains.child]
+dx = 1
+dz = 1
+nx = 192
+ny = 192
+x0 = 512512
+y0 = 5402924
+
+[domains.child_dz2]
+dx = 1
+dz = 2
+nx = 192
+ny = 192
+x0 = 512512
+y0 = 5402924
+
+[bau4]
+gml_id = "HFT_Bau_04"
+building_id = 4
+building_type = 5
+
+[merge]
+same_building = 0.5     # overlap share (of the smaller footprint) that marks LGL's Bau 4
+touch_m2 = 1.0          # any other overlap above this is reported as a conflict
+
+[driver]
+origin_time = "2024-06-04 00:00:00 +00"
+
+[landcover]
+unmapped_code = 201     # 200 + PALM pavement_type 1 (asphalt/concrete mix)
+
+[trees]
+canopy_min = 2.5        # m above ground: lower is shrubs, cars, walls
+tree_reach = 10.0       # m: canopy this close to a listed tree is a tree crown
+top_radius = 2.0        # m around the trunk point searched for the tree's own top
+slender = 0.3           # patches narrower than this x their height are structures, not crowns
+building_margin = 1.5   # m around footprints ignored (wall edges in the laser data)
+other_lai = 4.0         # canopy on green ground with no listed tree nearby
+osm_tree_height = 12.0           # OSM has no heights
+osm_tree_kind = "02OMDM"
+tree_row_spacing = 8.0           # m between trees on a tree_row
+
+# ENVI-met tree types of the ENVI-met study -> crown shape, crown diameter / height,
+# crown base / height, LAI (assumptions)
+[trees.shapes]
+"02OMDL" = { shape = "cylinder", crown_diameter_ratio = 0.6, crown_base_ratio = 0.3, lai = 4.0 }   # cylindric, dense, large (25 m)
+"02OMSL" = { shape = "cylinder", crown_diameter_ratio = 0.6, crown_base_ratio = 0.3, lai = 2.0 }   # cylindric, sparse, large (25 m)
+"02OMDM" = { shape = "cylinder", crown_diameter_ratio = 0.6, crown_base_ratio = 0.3, lai = 4.0 }   # cylindric, dense, medium (15 m)
+"02OMDS" = { shape = "cylinder", crown_diameter_ratio = 0.6, crown_base_ratio = 0.3, lai = 4.0 }   # cylindric, dense, small (5 m)
+"02SMDS" = { shape = "ellipsoid", crown_diameter_ratio = 0.8, crown_base_ratio = 0.2, lai = 4.0 }  # spherical, dense, small (5 m)
